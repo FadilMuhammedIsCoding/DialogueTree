@@ -1,17 +1,19 @@
-from tkinter import Frame, Label
+from tkinter import Frame, Label, Entry, END
 
 
 class ConnectionSender(Frame):
-    def __init__(self, master):
+    def __init__(self, master, connected_node_name="None"):
         super().__init__(master=master)
         self.master = master
 
         self.current_connected_node = None
+        self.current_connected_node_funcid = None
 
-        self.info_text = Label(self, text="Connected to: ")
+        self.info_text = Entry(self, justify="center")
         self.info_text.pack(expand=True, side="left")
+        self.info_text.insert(END, "connected to")
 
-        self.connected_node_name = Label(self, text="None")
+        self.connected_node_name = Label(self, text=connected_node_name)
         self.connected_node_name.pack(expand=True, side="left")
 
         self.connector = Label(self, text=" O ")
@@ -24,6 +26,9 @@ class ConnectionSender(Frame):
     def reset(self):
         self.current_connected_node = None
         self.connected_node_name.config(text="None")
+
+    def set_connected_node_name(self, new_connected_node_name):
+        self.connected_node_name.config(text=new_connected_node_name)
 
     def belongs_to_receiver(self, widget):
         current_widget = widget
@@ -51,19 +56,13 @@ class ConnectionSender(Frame):
 
         detected_widget = self.winfo_containing(event.x_root, event.y_root)
         connection_receiver = self.belongs_to_receiver(detected_widget)
-        if connection_receiver is None: return
+        if connection_receiver is None or connection_receiver == self.master: return
+        self.current_connected_node = detected_widget
 
-        self.current_connected_node = connection_receiver
-        self.connected_node_name.config(text=connection_receiver.get_name())
+        self.set_connected_node_name(connection_receiver.get_name())
 
     def mouse_release(self, event):
         self.event_generate("<<SearchEnded>>")
-        if self.current_connected_node is None: return
-        self.current_connected_node.bind("<<Deleted>>", self.on_connecting_node_deleted)
 
-    def on_connecting_node_deleted(self, event):
-        self.current_connected_node = None
-
-    def get_connector_name(self):
-        if self.current_connected_node is None: return "end"
-        else: return self.current_connected_node.get_name()
+    def get_connected_node_name(self):
+        return self.connected_node_name["text"]

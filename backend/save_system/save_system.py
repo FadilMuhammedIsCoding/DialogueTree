@@ -3,11 +3,15 @@ import json
 
 class SaveSystem:
     def __init__(self):
-        self.current_file_path = "C:/godot projects/heaven/dialogues/interviewer_1.json"
+        self.current_file_path = "C:/projects/DialogueTree/test.json"
 
     def get_file_data(self):
-        with open(self.current_file_path, 'r') as file:
-            data = json.load(file)
+        try:
+            file = open(self.current_file_path, 'r')
+        except FileNotFoundError:
+            return None
+
+        data = json.load(file)
 
         file.close()
         return data

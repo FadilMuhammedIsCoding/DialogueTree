@@ -1,8 +1,7 @@
 from tkinter import Button, Menu
 from frontend.fields.text_field import TextField
 from frontend.functionals.functional import Functional
-from frontend.fields.connector_subnodes.connection_sender import ConnectionSender
-from frontend.fields.connector_subnodes.connection_receiver import ConnectionReceiver
+from frontend.fields.connection_sender import ConnectionSender
 
 
 class FieldAdder(Button, Functional):
@@ -22,11 +21,11 @@ class FieldAdder(Button, Functional):
     def show_context_menu(self):
         self.context_menu.tk_popup(x=self.winfo_rootx(), y=self.winfo_rooty() + self.winfo_height())
 
-    def add_text_field(self):
-        text_field = TextField(self.master)
+    def add_text_field(self, text_id="", text=""):
+        text_field = TextField(self.master, text_id=text_id, text=text)
         self.master.add_field(text_field)
 
-    def add_connection_sender_field(self):
-        connector_field = ConnectionSender(self.master)
+    def add_connection_sender_field(self, connected_node_name="None"):
+        connector_field = ConnectionSender(self.master, connected_node_name=connected_node_name)
         self.master.add_field(connector_field)
         self.event_generate("<<ConnectionSenderAdded>>")

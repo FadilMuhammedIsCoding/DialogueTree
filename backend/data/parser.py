@@ -4,7 +4,7 @@ from frontend.functionals.functional import Functional
 from frontend.containers.node import Node
 from frontend.fields.node_name import NodeName
 from frontend.fields.text_field import TextField
-from frontend.fields.connector import ConnectionSender
+from frontend.fields.connection_sender import ConnectionSender
 
 
 class Parser:
@@ -25,7 +25,7 @@ class Parser:
                 final_dict[field.get_id()] = field.get_data()
 
             if type(field) is ConnectionSender:
-                final_dict["next"] = field.get_connector_name()
+                final_dict["next"] = field.get_connected_node_name()
 
         return final_dict
 

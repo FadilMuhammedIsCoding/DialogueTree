@@ -22,14 +22,14 @@ class Collection(Canvas):
     def draw_grid(self, offset_x=0, offset_y=0):
         self.update()
 
-        for column in range(0, (self.winfo_width() // self.grid_size) + 1):
+        for column in range(0, (self.winfo_screenwidth() // self.grid_size) + 1):
             self.create_line(
-                column * self.grid_size, offset_y, column * self.grid_size, self.winfo_height(), fill="darkgrey", width=2
+                column * self.grid_size, offset_y, column * self.grid_size, self.winfo_screenheight(), fill="darkgrey", width=2
             )
 
-        for row in range(0, (self.winfo_height() // self.grid_size) + 1):
+        for row in range(0, (self.winfo_screenheight() // self.grid_size) + 1):
             self.create_line(
-                offset_x, row * self.grid_size, self.winfo_width(), row * self.grid_size, fill="darkgrey", width=2
+                offset_x, row * self.grid_size, self.winfo_screenwidth(), row * self.grid_size, fill="darkgrey", width=2
             )
 
     def move_press(self, event):
@@ -41,12 +41,6 @@ class Collection(Canvas):
     def move_motion(self, event):
         dx = event.x - self.global_initial_x
         dy = event.y - self.global_initial_y
-
-        for node in self.nodes:
-            node.x += dx
-            node.y += dy
-            node.place(x=node.x, y=node.y)
-
         self.global_initial_x = event.x
         self.global_initial_y = event.y
 

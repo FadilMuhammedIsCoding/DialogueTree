@@ -2,7 +2,7 @@ import tkinter
 from frontend.containers.standard_node import StandardNode
 from backend.data.parser import Parser
 from backend.save_system.save_system import SaveSystem
-from frontend.screens.murder_map import MurderMap
+from frontend.screens.node_board import NodeBoard
 
 
 class Manager:
@@ -20,7 +20,7 @@ class Manager:
         self.change_menu.add_command(label="Save", command=self.save)
         self.change_menu.add_command(label="Load", command=self.load)
 
-        self.collection = MurderMap(self.root)
+        self.collection = NodeBoard(self.root)
         self.collection.pack(fill="both", expand=True)
 
         self.save_system = SaveSystem()

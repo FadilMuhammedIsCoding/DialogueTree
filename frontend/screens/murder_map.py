@@ -1,8 +1,7 @@
-from tkinter import Canvas, Menu
+from tkinter import Canvas
 from frontend.screens.collection import Collection
 from frontend.containers.standard_node import StandardNode
-from frontend.containers.node import Node
-from frontend.fields.connector_subnodes.connection_sender import ConnectionSender
+from frontend.fields.connection_sender import ConnectionSender
 
 
 class MurderMap(Collection):
@@ -13,57 +12,10 @@ class MurderMap(Collection):
 
         self.current_line_id = None
 
-        self.context_menu = Menu(self, tearoff=False)
-        self.bind("<ButtonPress-3>", self.show_context_menu)
-
         self.grid_canvas = Canvas(self, state="disabled")
 
-        self.context_menu.add_command(label="Make New Node", command=self.make_new_node)
-
-    def show_context_menu(self, event):
-        self.last_right_click_x = event.x
-        self.last_right_click_y = event.y
-        self.context_menu.tk_popup(x=event.x_root, y=event.y_root)
-
-    def make_new_node(self):
-        new_node = StandardNode(self, x=self.last_right_click_x, y=self.last_right_click_y,)
-        self.number_of_nodes += 1
-        new_node.set_name(str(self.number_of_nodes))
-        self.add_node(new_node)
-
-    def add_node(self, node):
-        node.bind("<<Moving>>", self.draw_connecting_lines)
-        node.bind("<<ConnectionSenderAdded>>", self.on_node_connection_sender_added)
-
-    def get_nodes(self):
-        nodes_array = []
-
-        for child in self.winfo_children():
-            if not isinstance(child, Node): continue
-
-            nodes_array.append(child)
-
-        return nodes_array
-
-    def load_nodes_from_dictionary(self, dictionary):
-        for child in self.winfo_children():
-            if isinstance(child, Node):
-                child.destroy()
-
-        for key in dictionary:
-            position = dictionary[key]["position"]
-            new_node = StandardNode(self, x=position[0], y=position[1])
-            new_node.set_name(key)
-            self.add_node(new_node)
-
-    def on_node_connection_sender_added(self, event):
-        node = event.widget
-        connection_senders = self.get_node_connection_senders(node)
-        for connection_sender in connection_senders:
-            connection_sender.bind("<<Searching>>", self.draw_searching_line)
-            connection_sender.bind("<<SearchEnded>>", self.draw_connecting_lines)
-
-    def get_node_connection_senders(self, widget):
+    @staticmethod
+    def get_node_connection_senders(widget):
         connection_senders = []
 
         for child in widget.winfo_children():
@@ -78,6 +30,7 @@ class MurderMap(Collection):
 
         for node in self.winfo_children():
             if type(node) is not StandardNode: continue
+            node: StandardNode = node
             node.x += dx
             node.y += dy
             node.place(x=node.x, y=node.y)
@@ -109,7 +62,14 @@ class MurderMap(Collection):
         x0, y0 = connection_sender.get_connecting_position()
         x0, y0 = x0 - self.winfo_rootx(), y0 - self.winfo_rooty()
 
-        connected_node = connection_sender.current_connected_node
+        connected_node = None
+
+        for child in self.winfo_children():
+            if not isinstance(child, StandardNode): continue
+            if child.get_name() == connection_sender.get_connected_node_name():
+                connected_node = child
+                break
+
         if connected_node is None: return
 
         x1, y1 = connected_node.get_connecting_position()

@@ -4,16 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="df9ec50f-917c-4452-bc05-996a55775140" name="Changes" comment="Might change the architecture again later. The code is so messy right now, it began playing football.">
-      <change afterPath="$PROJECT_DIR$/backend/save_system/save_system.py" afterDir="false" />
+    <list default="true" id="df9ec50f-917c-4452-bc05-996a55775140" name="Changes" comment="i love sucking on kulfi">
+      <change afterPath="$PROJECT_DIR$/frontend/screens/node_board.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/data/parser.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/data/parser.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/save_system/save_system.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/save_system/save_system.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/containers/node.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/containers/node.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/containers/standard_node.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/containers/standard_node.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/fields/connector_subnodes/connection_receiver.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/fields/connector_subnodes/connection_receiver.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/fields/connector_subnodes/connection_sender.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/fields/connector_subnodes/connection_sender.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/fields/node_name.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/fields/node_name.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/fields/connector.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/fields/connector_subnodes/connection_receiver.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/fields/connector_subnodes/connection_sender.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/fields/connection_sender.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/fields/text_field.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/fields/text_field.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/functionals/field_adder.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/functionals/field_adder.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/screens/collection.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/screens/collection.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/screens/murder_map.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/screens/murder_map.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
     </list>
@@ -61,11 +64,12 @@
     &quot;Python.main.executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/projects/DialogueTree/main.py&quot;
+    &quot;last_opened_file_path&quot;: &quot;C:/projects/DialogueTree&quot;
   }
 }</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\projects\DialogueTree\frontend\fields" />
       <recent name="C:\projects\DialogueTree\frontend\functionals" />
     </key>
   </component>
@@ -166,7 +170,15 @@
       <option name="project" value="LOCAL" />
       <updated>1792508764633</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="i love sucking on kulfi">
+      <option name="closed" value="true" />
+      <created>1795527149605</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1795527149605</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -177,6 +189,7 @@
     <MESSAGE value="More architecture changes." />
     <MESSAGE value="Nodes can draw lines between each other now! hulululululululu" />
     <MESSAGE value="Might change the architecture again later. The code is so messy right now, it began playing football." />
-    <option name="LAST_COMMIT_MESSAGE" value="Might change the architecture again later. The code is so messy right now, it began playing football." />
+    <MESSAGE value="i love sucking on kulfi" />
+    <option name="LAST_COMMIT_MESSAGE" value="i love sucking on kulfi" />
   </component>
 </project>
