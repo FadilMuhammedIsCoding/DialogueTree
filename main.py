@@ -31,7 +31,9 @@ class Manager:
 
     def load(self):
         loaded_dict = self.save_system.get_file_data()
-        self.collection.load_nodes_from_dictionary(loaded_dict)
+        if loaded_dict is None: return
+        Parser.convert_dictionary_to_collection(loaded_dict, self.collection)
+        self.collection.after(100, lambda: self.collection.draw_connecting_lines(None))
 
     def run(self):
         self.collection.draw_grid()

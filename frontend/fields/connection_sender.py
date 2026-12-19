@@ -1,13 +1,15 @@
 from tkinter import Frame, Label, Entry, END
+from frontend.fields.field import Field
 
 
-class ConnectionSender(Frame):
-    def __init__(self, master, connected_node_name="None"):
+class ConnectionSender(Field):
+    def __init__(self, master, connected_node_name="None", current_connected_node_id=None):
         super().__init__(master=master)
         self.master = master
 
         self.current_connected_node = None
         self.current_connected_node_funcid = None
+        self.current_connected_node_id = current_connected_node_id
 
         self.info_text = Entry(self, justify="center")
         self.info_text.pack(expand=True, side="left")
@@ -25,7 +27,11 @@ class ConnectionSender(Frame):
 
     def reset(self):
         self.current_connected_node = None
+        self.current_connected_node_id = None
         self.connected_node_name.config(text="None")
+
+    def get_id(self):
+        return self.info_text.get()
 
     def set_connected_node_name(self, new_connected_node_name):
         self.connected_node_name.config(text=new_connected_node_name)
@@ -57,12 +63,19 @@ class ConnectionSender(Frame):
         detected_widget = self.winfo_containing(event.x_root, event.y_root)
         connection_receiver = self.belongs_to_receiver(detected_widget)
         if connection_receiver is None or connection_receiver == self.master: return
-        self.current_connected_node = detected_widget
+        self.current_connected_node = connection_receiver
+        self.current_connected_node_id = connection_receiver.get_identifier()
 
         self.set_connected_node_name(connection_receiver.get_name())
 
     def mouse_release(self, event):
         self.event_generate("<<SearchEnded>>")
 
+    def on_connection_receiver_name_changed(self, event):
+        self.set_connected_node_name(self.current_connected_node.get_name())
+
     def get_connected_node_name(self):
         return self.connected_node_name["text"]
+
+    def get_connected_node_identifier(self):
+        return self.current_connected_node_id

@@ -39,10 +39,7 @@ class Collection(Canvas):
         self.global_initial_y = event.y
 
     def move_motion(self, event):
-        dx = event.x - self.global_initial_x
-        dy = event.y - self.global_initial_y
-        self.global_initial_x = event.x
-        self.global_initial_y = event.y
+        pass
 
     def move_release(self, event):
         self.config(cursor="arrow")

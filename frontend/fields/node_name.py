@@ -1,8 +1,7 @@
 from tkinter import Entry, StringVar
-from frontend.fields.field import Field
 
 
-class NodeName(Entry, Field):
+class NodeName(Entry):
     def __init__(self, master):
         super().__init__(master=master, width=12, justify="center", state="readonly")
 
@@ -20,6 +19,7 @@ class NodeName(Entry, Field):
         self.text.set(new_text)
 
     def hide_cursor(self, event):
+        self.event_generate("<<NameChanged>>")
         self.config(state="readonly")
 
     def show_cursor(self, event):

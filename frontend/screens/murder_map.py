@@ -1,6 +1,6 @@
 from tkinter import Canvas
 from frontend.screens.collection import Collection
-from frontend.containers.standard_node import StandardNode
+from frontend.containers.node import Node
 from frontend.fields.connection_sender import ConnectionSender
 
 
@@ -24,13 +24,21 @@ class MurderMap(Collection):
 
         return connection_senders
 
+    def get_nodes(self):
+        nodes_array = []
+
+        for child in self.winfo_children():
+            if not isinstance(child, Node): continue
+
+            nodes_array.append(child)
+
+        return nodes_array
+
     def move_motion(self, event):
         dx = event.x - self.global_initial_x
         dy = event.y - self.global_initial_y
 
-        for node in self.winfo_children():
-            if type(node) is not StandardNode: continue
-            node: StandardNode = node
+        for node in self.get_nodes():
             node.x += dx
             node.y += dy
             node.place(x=node.x, y=node.y)
@@ -64,9 +72,8 @@ class MurderMap(Collection):
 
         connected_node = None
 
-        for child in self.winfo_children():
-            if not isinstance(child, StandardNode): continue
-            if child.get_name() == connection_sender.get_connected_node_name():
+        for child in self.get_nodes():
+            if child.get_identifier() == connection_sender.get_connected_node_identifier():
                 connected_node = child
                 break
 
@@ -81,7 +88,7 @@ class MurderMap(Collection):
     def draw_connecting_lines(self, event):
         self.clear_all_lines()
 
-        for node in self.winfo_children():
+        for node in self.get_nodes():
             connection_senders = self.get_node_connection_senders(node)
             if len(connection_senders) == 0: continue
             for connection_sender in connection_senders: self.draw_connecting_line(connection_sender)

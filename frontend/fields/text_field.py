@@ -2,9 +2,9 @@ from tkinter import *
 from frontend.fields.field import Field
 
 
-class TextField(Frame, Field):
+class TextField(Field):
     def __init__(self, master, text_id="", text=""):
-        super().__init__(master=master, bg="blue")
+        super().__init__(master=master)
 
         self.id_label = Label(self, text="ID: ")
         self.id_label.pack(side=LEFT, expand=True, fill=BOTH)

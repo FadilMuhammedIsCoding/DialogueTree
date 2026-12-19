@@ -28,4 +28,4 @@ class FieldAdder(Button, Functional):
     def add_connection_sender_field(self, connected_node_name="None"):
         connector_field = ConnectionSender(self.master, connected_node_name=connected_node_name)
         self.master.add_field(connector_field)
-        self.event_generate("<<ConnectionSenderAdded>>")
+        self.master.event_generate("<<ConnectionSenderAdded>>")
