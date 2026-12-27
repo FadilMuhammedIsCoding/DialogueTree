@@ -1,10 +1,14 @@
-from tkinter import Label
+from tkinter import Label, Menu
 from frontend.functionals.functional import Functional
+from frontend.events import *
+from frontend.event_bus import EventBus
 
 
 class DragBar(Label, Functional):
     def __init__(self, master):
-        super().__init__(master=master, text="==", height=1, cursor="hand2")
+        Label.__init__(self, master=master, text="==", height=1, borderwidth=2, relief="raised")
+        Functional.__init__(self, master=master)
+        self.event_bus = EventBus()
 
         self.bind("<ButtonPress-1>", self.drag_start)
         self.bind("<B1-Motion>", self.drag_motion)
@@ -12,15 +16,24 @@ class DragBar(Label, Functional):
 
         self.master.place(x=self.master.x, y=self.master.y)
 
+        self.context_menu = Menu(self, tearoff=False)
+        self.bind("<ButtonPress-3>", self.show_context_menu)
+
+        self.context_menu.add_command(label="Delete Node", command=lambda: self.master.destroy())
+
+    def show_context_menu(self, event):
+        self.context_menu.tk_popup(x=event.x_root, y=event.y_root)
+
     def drag_start(self, event):
+        self.config(cursor="hand2")
         self.master.initial_x = event.x
         self.master.initial_y = event.y
 
     def drag_motion(self, event):
-        self.event_generate("<<Moving>>")
+        EventBus().emit(EventBus.MOVING)
         self.master.x = self.master.winfo_x() - self.master.initial_x + event.x
         self.master.y = self.master.winfo_y() - self.master.initial_y + event.y
         self.master.place(x=self.master.x, y=self.master.y)
 
     def drag_stop(self, event):
-        pass
+        self.config(cursor="arrow")

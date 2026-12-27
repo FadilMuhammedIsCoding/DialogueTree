@@ -1,20 +1,20 @@
-import json
-from tkinter import *
-from tkinter import messagebox
-from frontend.functionals.functional import Functional
-from frontend.containers.node import Node
 from frontend.containers.standard_node import StandardNode
-from frontend.fields.node_name import NodeName
 from frontend.fields.text_field import TextField
 from frontend.fields.connection_sender import ConnectionSender
+from frontend.fields.image_container import ImageContainer
+from frontend.fields.field import Field
 
 
 class Parser:
     """
     class that converts a given tkinter widget/widgets into a dictionary that represents it.
     """
-    def __init__(self):
-        pass
+
+    type_dict = {
+        TextField: "text_field",
+        ConnectionSender: "connection_sender",
+        ImageContainer: "image_container"
+    }
 
     @staticmethod
     def convert_node_to_dictionary(node):
@@ -23,12 +23,9 @@ class Parser:
             "identifier": node.get_identifier()
         }
 
-        for field in node.winfo_children():
-            if type(field) is TextField:
-                final_dict[field.get_id()] = {"data": field.get_data(), "type": "text_field"}
-
-            if type(field) is ConnectionSender:
-                final_dict[field.get_id()] = {"data": field.get_connected_node_identifier(), "type": "connection_sender"}
+        for field in node.pack_slaves():
+            if not isinstance(field, Field): continue
+            final_dict[field.get_id()] = {"data": field.get_data(), "type": Parser.type_dict[type(field)]}
 
         return final_dict
 
@@ -62,6 +59,7 @@ class Parser:
                     text = dictionary[node_name][field]["data"]
                     text_field = TextField(new_node, text_id=field, text=text)
                     new_node.add_field(text_field)
+                    new_node.register_field(text_field)
 
                 if dictionary[node_name][field]["type"] == "connection_sender":
                     connected_node = dictionary[node_name][field]["data"]
@@ -75,8 +73,9 @@ class Parser:
 
                     connection_sender.bind("<<Searching>>", collection.draw_searching_line)
                     connection_sender.bind("<<SearchEnded>>", collection.draw_connecting_lines)
+                    new_node.register_field(connection_sender)
 
-            maximum_number_of_nodes += 1
+            if maximum_number_of_nodes < int(identifier): maximum_number_of_nodes = int(identifier)
             current_nodes.append(new_node)
             collection.register_node(new_node)
 

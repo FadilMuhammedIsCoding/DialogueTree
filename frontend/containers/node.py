@@ -1,12 +1,13 @@
 from tkinter import *
-from frontend.globals import *
 from frontend.functionals.drag_bar import DragBar
-from frontend.fields.node_name import NodeName
+from frontend.functionals.node_name import NodeName
+from frontend.events import *
+from frontend.event_bus import EventBus
 
 
 class Node(Frame):
     def __init__(self, master, x=0, y=0):
-        super().__init__(master=master, bg="darkgrey", width=100, height=100, borderwidth=5, relief="raised")
+        super().__init__(master=master, bg="darkgrey", width=100, height=100, borderwidth=2, relief="raised")
 
         self.x = x
         self.y = y
@@ -20,12 +21,30 @@ class Node(Frame):
         self.initial_y = 0
 
         self.drag_bar = DragBar(self)
-        self.drag_bar.bind("<<Moving>>", lambda event: self.event_generate("<<Moving>>"))
         self.drag_bar.pack(padx=padding, pady=padding, expand=True, fill="both")
 
         self.node_name = NodeName(self)
         self.node_name.pack(padx=padding, pady=padding, expand=True, fill="both")
-        self.node_name.bind("<<NameChanged>>", lambda event: self.event_generate("<<NameChanged>>"))
+
+    def register_field(self, field):
+        field.bind(CHANGE_POSITION, self.rearrange_fields)
+        field.bind(POSITION_CHANGED, lambda event: self.event_generate(POSITION_CHANGED))
+
+    def rearrange_fields(self, event):
+        self.event_generate(CHANGE_POSITION)
+        calling_field = event.widget
+        direction = event.y
+
+        old_order = self.pack_slaves()
+        new_order = old_order.copy()
+
+        old_calling_field_index = old_order.index(calling_field)
+        new_calling_field_index = max(3, min(old_calling_field_index + direction, len(old_order) - 1))
+        new_order.insert(new_calling_field_index, old_order[old_calling_field_index])
+        new_order.insert(old_calling_field_index, old_order[new_calling_field_index])
+
+        for item in old_order: item.pack_forget()
+        for item in new_order: self.add_field(item)
 
     def get_identifier(self):
         return self.identifier
@@ -34,12 +53,13 @@ class Node(Frame):
         self.identifier = value
 
     def get_name(self):
-        return self.node_name.get_text()
+        return self.node_name.get_data()
 
     def set_name(self, new_name):
         self.node_name.set_text(new_name)
 
-    def add_field(self, field):
+    @staticmethod
+    def add_field(field):
         field.pack(padx=padding, pady=padding, expand=True, fill="both")
 
     def get_connecting_position(self):

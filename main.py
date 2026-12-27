@@ -1,8 +1,8 @@
 import tkinter
-from frontend.containers.standard_node import StandardNode
 from backend.data.parser import Parser
 from backend.save_system.save_system import SaveSystem
 from frontend.screens.node_board import NodeBoard
+from frontend import event_bus
 
 
 class Manager:
@@ -10,6 +10,8 @@ class Manager:
         self.root = tkinter.Tk()
         self.root.title("Dialogue Tree")
         self.root.geometry("960x540")
+
+        event_bus.INSTANCE = event_bus.EventBus()
 
         self.menu_bar = tkinter.Menu(self.root)
         self.root['menu'] = self.menu_bar
@@ -32,6 +34,7 @@ class Manager:
     def load(self):
         loaded_dict = self.save_system.get_file_data()
         if loaded_dict is None: return
+        for node in self.collection.get_nodes(): node.destroy()
         Parser.convert_dictionary_to_collection(loaded_dict, self.collection)
         self.collection.after(100, lambda: self.collection.draw_connecting_lines(None))
 

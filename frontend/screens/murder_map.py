@@ -2,6 +2,7 @@ from tkinter import Canvas
 from frontend.screens.collection import Collection
 from frontend.containers.node import Node
 from frontend.fields.connection_sender import ConnectionSender
+from frontend.functionals.node_name import NodeName
 
 
 class MurderMap(Collection):
@@ -23,6 +24,14 @@ class MurderMap(Collection):
                 connection_senders.append(child)
 
         return connection_senders
+
+    @staticmethod
+    def get_node_node_name(widget):
+        for child in widget.winfo_children():
+            if type(child) is NodeName:
+                return child
+
+        return None
 
     def get_nodes(self):
         nodes_array = []
@@ -54,13 +63,13 @@ class MurderMap(Collection):
 
         self.connecting_line_ids.clear()
 
-    def draw_searching_line(self, event):
+    def draw_searching_line(self, widget, x, y):
         self.delete(self.current_line_id)
-        connection_sender = event.widget
+        connection_sender = widget
 
         x0, y0 = connection_sender.get_connecting_position()
         x0, y0 = x0 - self.winfo_rootx(), y0 - self.winfo_rooty()
-        x1, y1 = event.x - self.winfo_rootx(), event.y - self.winfo_rooty()
+        x1, y1 = x - self.winfo_rootx(), y - self.winfo_rooty()
 
         self.current_line_id = self.create_line(x0, y0, x1, y1, width=3, fill="red")
 

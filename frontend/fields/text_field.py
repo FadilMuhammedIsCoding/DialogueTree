@@ -10,14 +10,14 @@ class TextField(Field):
         self.id_label.pack(side=LEFT, expand=True, fill=BOTH)
 
         self.id = Text(self, width=5, height=1)
-        self.id.insert(END, text_id)
+        self.id.insert("end-1c", text_id)
         self.id.pack(side=LEFT, expand=True, fill=BOTH)
 
         self.data_label = Label(self, text="Text: ")
         self.data_label.pack(side=LEFT, expand=True, fill=BOTH)
 
         self.data = Text(self, width=10, height=1)
-        self.data.insert(END, text)
+        self.data.insert("end-1c", text)
         self.data.pack(side=LEFT, expand=True, fill=BOTH)
 
     def get_id(self):

@@ -30,6 +30,6 @@ class SaveSystem:
             self.current_file_path = filedialog.askopenfilename(title="choose JSON file...")
 
         with open(self.current_file_path, 'w') as file:
-            json.dump(dictionary, file)
+            json.dump(dictionary, file, indent=4)
 
         file.close()

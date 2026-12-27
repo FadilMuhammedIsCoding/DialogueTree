@@ -1,5 +1,7 @@
-from tkinter import Frame, Label, Entry, END
+from tkinter import Label, Entry, END
 from frontend.fields.field import Field
+from frontend.events import *
+from frontend.event_bus import EventBus
 
 
 class ConnectionSender(Field):
@@ -30,6 +32,9 @@ class ConnectionSender(Field):
         self.current_connected_node_id = None
         self.connected_node_name.config(text="None")
 
+    def get_data(self):
+        return self.get_connected_node_identifier()
+
     def get_id(self):
         return self.info_text.get()
 
@@ -39,8 +44,8 @@ class ConnectionSender(Field):
     def belongs_to_receiver(self, widget):
         current_widget = widget
 
-        from frontend.containers.standard_node import StandardNode
-        if type(current_widget) is StandardNode:
+        from frontend.containers.node import Node
+        if isinstance(current_widget, Node):
             return current_widget
         if current_widget == self.winfo_toplevel() or current_widget is None:
             return None
@@ -53,11 +58,12 @@ class ConnectionSender(Field):
         return x, y
 
     def mouse_pressed(self, event):
-        self.event_generate("<<SearchStarted>>")
+        EventBus().emit(EventBus.SEARCH_STARTED)
+        # self.event_generate(SEARCH_STARTED)
         self.reset()
 
     def mouse_motion(self, event):
-        self.event_generate("<<Searching>>", x=event.x_root, y=event.y_root)
+        EventBus().emit(EventBus.SEARCHING, self, event.x_root, event.y_root)
         self.reset()
 
         detected_widget = self.winfo_containing(event.x_root, event.y_root)
@@ -69,7 +75,7 @@ class ConnectionSender(Field):
         self.set_connected_node_name(connection_receiver.get_name())
 
     def mouse_release(self, event):
-        self.event_generate("<<SearchEnded>>")
+        EventBus().emit(EventBus.SEARCH_ENDED)
 
     def on_connection_receiver_name_changed(self, event):
         self.set_connected_node_name(self.current_connected_node.get_name())
