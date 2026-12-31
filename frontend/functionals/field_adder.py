@@ -26,15 +26,15 @@ class FieldAdder(Button, Functional):
     def show_context_menu(self):
         self.context_menu.tk_popup(x=self.winfo_rootx(), y=self.winfo_rooty() + self.winfo_height())
 
-    def add_text_field(self, text_id="", text=""):
-        text_field = TextField(self.master, text_id=text_id, text=text)
+    def add_text_field(self):
+        text_field = TextField(self.master)
         self.master.add_field(text_field)
         self.master.register_field(text_field)
 
-    def add_connection_sender_field(self, connected_node_name="None"):
-        connector_field = ConnectionSender(self.master, connected_node_name=connected_node_name)
+    def add_connection_sender_field(self):
+        connector_field = ConnectionSender(self.master)
         self.master.add_field(connector_field)
-        self.master.event_generate(CONNECTION_SENDER_ADDED)
+        self.master.event_generate(EventBus.CONNECTION_SENDER_ADDED)
         self.master.register_field(connector_field)
 
     def add_image_container(self):

@@ -52,7 +52,7 @@ class MurderMap(Collection):
             node.y += dy
             node.place(x=node.x, y=node.y)
 
-        self.draw_connecting_lines(None)
+        self.draw_connecting_lines()
 
         self.global_initial_x = event.x
         self.global_initial_y = event.y
@@ -94,7 +94,7 @@ class MurderMap(Collection):
         line_id = self.create_line(x0, y0, x1, y1, width=3, fill="red")
         self.connecting_line_ids.append(line_id)
 
-    def draw_connecting_lines(self, event):
+    def draw_connecting_lines(self):
         self.clear_all_lines()
 
         for node in self.get_nodes():

@@ -1,7 +1,7 @@
-from tkinter import Entry, StringVar, Frame
-from frontend.events import *
+from tkinter import Frame
 from frontend.functionals.functional import Functional
 from frontend.event_bus import EventBus
+from frontend.helpers.custom_entry import CustomEntry
 
 
 class NodeName(Frame, Functional):
@@ -9,25 +9,13 @@ class NodeName(Frame, Functional):
         Functional.__init__(self, master=master)
         Frame.__init__(self, master=master)
 
-        self.entry = Entry(master=self, width=12, justify="center", state="readonly")
+        self.entry = CustomEntry(master=self, justify="center")
         self.entry.pack(expand=True, fill="both")
 
-        self.text = StringVar()
-        self.entry.config(textvariable=self.text)
-
-        self.text.set("Node")
-        self.entry.bind("<Return>", self.hide_cursor)
-        self.entry.bind("<ButtonPress-1>", self.show_cursor)
+        self.entry.bind(EventBus.TEXT_SET, lambda event: EventBus().emit(EventBus.NAME_CHANGED, self))
 
     def get_data(self):
-        return self.text.get()
+        return self.entry.get_text()
 
-    def set_text(self, new_text):
-        self.text.set(new_text)
-
-    def hide_cursor(self, event):
-        EventBus().emit(EventBus.NAME_CHANGED, self)
-        self.entry.config(state="readonly")
-
-    def show_cursor(self, event):
-        self.entry.config(state="normal")
+    def set_data(self, new_text):
+        self.entry.set_text(new_text)

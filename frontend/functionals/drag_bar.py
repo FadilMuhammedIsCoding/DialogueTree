@@ -1,7 +1,7 @@
 from tkinter import Label, Menu
 from frontend.functionals.functional import Functional
-from frontend.events import *
 from frontend.event_bus import EventBus
+from backend.save_system.file_system import FileSystem
 
 
 class DragBar(Label, Functional):
@@ -9,6 +9,7 @@ class DragBar(Label, Functional):
         Label.__init__(self, master=master, text="==", height=1, borderwidth=2, relief="raised")
         Functional.__init__(self, master=master)
         self.event_bus = EventBus()
+        self.save_system = FileSystem()
 
         self.bind("<ButtonPress-1>", self.drag_start)
         self.bind("<B1-Motion>", self.drag_motion)
@@ -20,6 +21,9 @@ class DragBar(Label, Functional):
         self.bind("<ButtonPress-3>", self.show_context_menu)
 
         self.context_menu.add_command(label="Delete Node", command=lambda: self.master.destroy())
+        self.context_menu.add_command(
+            label="Save Node Structure", command=lambda: EventBus().emit(EventBus.NODE_SAVE_NEEDED, self.master)
+        )
 
     def show_context_menu(self, event):
         self.context_menu.tk_popup(x=event.x_root, y=event.y_root)

@@ -16,7 +16,13 @@ class EventBus:
 
     MOVING = "<<Moving>>"
     CONNECTION_SENDER_ADDED = "<<ConnectionSenderAdded>>"
+
     NAME_CHANGED = "<<NameChanged>>"
+    TEXT_SETTING = "<<TextSetting>>"
+    TEXT_SET = "<<TextSet>>"
+    UNFOCUS = "<<Unfocus>>"
+
+    NODE_SAVE_NEEDED = "<<NodeSaveNeeded>>"
 
     CHANGE_POSITION = "<<ChangePosition>>"
     POSITION_CHANGED = "<<PositionChanged>>"
@@ -43,3 +49,6 @@ class EventBus:
     def connect(self, calling_widget, event_name: str, function: callable):
         if event_name not in self.publisher_subscribers: self.publisher_subscribers[event_name] = []
         self.publisher_subscribers[event_name].append({"function": function, "calling_widget": calling_widget})
+
+    def disconnect(self, calling_widget, event_name: str, function: callable):
+        self.publisher_subscribers[event_name].remove({"function": function, "calling_widget": calling_widget})

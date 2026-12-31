@@ -1,4 +1,3 @@
-from frontend.events import *
 from frontend.containers.node import Node
 from frontend.fields.image_container import ImageContainer
 

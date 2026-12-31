@@ -27,11 +27,11 @@ class Node(Frame):
         self.node_name.pack(padx=padding, pady=padding, expand=True, fill="both")
 
     def register_field(self, field):
-        field.bind(CHANGE_POSITION, self.rearrange_fields)
-        field.bind(POSITION_CHANGED, lambda event: self.event_generate(POSITION_CHANGED))
+        field.bind(EventBus.CHANGE_POSITION, self.rearrange_fields)
+        field.bind(EventBus.POSITION_CHANGED, lambda event: self.event_generate(EventBus.POSITION_CHANGED))
 
     def rearrange_fields(self, event):
-        self.event_generate(CHANGE_POSITION)
+        self.event_generate(EventBus.CHANGE_POSITION)
         calling_field = event.widget
         direction = event.y
 
@@ -56,7 +56,7 @@ class Node(Frame):
         return self.node_name.get_data()
 
     def set_name(self, new_name):
-        self.node_name.set_text(new_name)
+        self.node_name.set_data(new_name)
 
     @staticmethod
     def add_field(field):

@@ -1,24 +1,17 @@
 {
     "1": {
         "position": [
-            132,
-            76
+            329,
+            102
         ],
-        "identifier": 1,
-        "ss\n\n\n": {
-            "data": "fff\n\n\n\n",
-            "type": "text_field"
-        },
+        "name": "1",
         "connected to": {
-            "data": 2,
+            "data": null,
             "type": "connection_sender"
+        },
+        "": {
+            "data": "",
+            "type": "text_field"
         }
-    },
-    "2": {
-        "position": [
-            638,
-            168
-        ],
-        "identifier": 2
     }
 }

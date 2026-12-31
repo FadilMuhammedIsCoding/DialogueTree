@@ -23,15 +23,15 @@ class PositionChanger(Label):
         
         limit = self.master.winfo_height() / 2
         if self.clicked_y - event.y > limit:
-            self.event_generate(CHANGE_POSITION, y=-1)
+            self.event_generate(EventBus.CHANGE_POSITION, y=-1)
             self.event_generate("<ButtonRelease-1>")
         elif self.clicked_y - event.y < -limit:
-            self.event_generate(CHANGE_POSITION, y=1)
+            self.event_generate(EventBus.CHANGE_POSITION, y=1)
             self.event_generate("<ButtonRelease-1>")
 
     def drag_stop(self, event):
         self.position_changed = True
         self.clicked_y = event.y
         EventBus().emit(EventBus.POSITION_CHANGED)
-        self.event_generate(POSITION_CHANGED)
+        self.event_generate(EventBus.POSITION_CHANGED)
 

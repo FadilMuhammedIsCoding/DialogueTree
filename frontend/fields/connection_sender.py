@@ -1,23 +1,23 @@
-from tkinter import Label, Entry, END
+from tkinter import Label, END
 from frontend.fields.field import Field
-from frontend.events import *
 from frontend.event_bus import EventBus
+from frontend.helpers.custom_entry import CustomEntry
 
 
 class ConnectionSender(Field):
-    def __init__(self, master, connected_node_name="None", current_connected_node_id=None):
+    def __init__(self, master):
         super().__init__(master=master)
         self.master = master
 
         self.current_connected_node = None
         self.current_connected_node_funcid = None
-        self.current_connected_node_id = current_connected_node_id
+        self.current_connected_node_id = None
 
-        self.info_text = Entry(self, justify="center")
+        self.info_text = CustomEntry(self, justify="center")
         self.info_text.pack(expand=True, side="left")
-        self.info_text.insert(END, "connected to")
+        self.info_text.set_text("connected to")
 
-        self.connected_node_name = Label(self, text=connected_node_name)
+        self.connected_node_name = Label(self, text="None")
         self.connected_node_name.pack(expand=True, side="left")
 
         self.connector = Label(self, text=" O ")
@@ -32,11 +32,21 @@ class ConnectionSender(Field):
         self.current_connected_node_id = None
         self.connected_node_name.config(text="None")
 
+    def get_connected_node_identifier(self):
+        return self.current_connected_node_id
+
     def get_data(self):
-        return self.get_connected_node_identifier()
+        data = self.get_connected_node_identifier()
+        if data == "None": return None
+        return data
 
     def get_id(self):
-        return self.info_text.get()
+        return self.info_text.get_text()
+
+    def set_id_and_data(self, identifier, data):
+        self.current_connected_node_id = data
+        self.info_text.delete(0, END)
+        self.info_text.insert(END, identifier)
 
     def set_connected_node_name(self, new_connected_node_name):
         self.connected_node_name.config(text=new_connected_node_name)
@@ -59,7 +69,6 @@ class ConnectionSender(Field):
 
     def mouse_pressed(self, event):
         EventBus().emit(EventBus.SEARCH_STARTED)
-        # self.event_generate(SEARCH_STARTED)
         self.reset()
 
     def mouse_motion(self, event):
@@ -76,12 +85,3 @@ class ConnectionSender(Field):
 
     def mouse_release(self, event):
         EventBus().emit(EventBus.SEARCH_ENDED)
-
-    def on_connection_receiver_name_changed(self, event):
-        self.set_connected_node_name(self.current_connected_node.get_name())
-
-    def get_connected_node_name(self):
-        return self.connected_node_name["text"]
-
-    def get_connected_node_identifier(self):
-        return self.current_connected_node_id

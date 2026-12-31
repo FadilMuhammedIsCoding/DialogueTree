@@ -1,35 +1,18 @@
-import json
-from tkinter import filedialog, messagebox
-import os
+from abc import ABC, abstractmethod
 
 
-class SaveSystem:
-    def __init__(self):
-        self.current_file_path = ""
+class SaveSystem(ABC):
+    __instance = None
+    __instantiated = False
 
+    def __new__(cls, *args, **kwargs):
+        if cls.__instance is None: cls.__instance = super().__new__(cls)
+        return cls.__instance
+
+    @abstractmethod
     def get_file_data(self):
-        self.current_file_path = filedialog.askopenfilename(title="choose JSON file...")
+        pass
 
-        try:
-            file = open(self.current_file_path, 'r')
-        except FileNotFoundError:
-            messagebox.showerror(title="File not found!", message="File is nonexistent.")
-            return None
-
-        try:
-            data = json.load(file)
-        except json.decoder.JSONDecodeError:
-            messagebox.showerror(title="File corrupt!", message="File is corrupt or in an incorrect format.")
-            return None
-
-        file.close()
-        return data
-
-    def set_file_data(self, dictionary):
-        if os.path.isfile(self.current_file_path) is False:
-            self.current_file_path = filedialog.askopenfilename(title="choose JSON file...")
-
-        with open(self.current_file_path, 'w') as file:
-            json.dump(dictionary, file, indent=4)
-
-        file.close()
+    @abstractmethod
+    def set_file_data(self, data):
+        pass

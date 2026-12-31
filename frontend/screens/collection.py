@@ -15,6 +15,11 @@ class Collection(Canvas):
         self.last_right_click_x = 0
         self.last_right_click_y = 0
 
+        self.last_mouse_position_x = 0
+        self.last_mouse_position_y = 0
+
+        self.bind("<Motion>", self.on_mouse_motion)
+
         self.bind("<ButtonPress-2>", self.move_press)
         self.bind("<B2-Motion>", self.move_motion)
         self.bind("<ButtonRelease-2>", self.move_release)
@@ -31,6 +36,10 @@ class Collection(Canvas):
             self.create_line(
                 offset_x, row * self.grid_size, self.winfo_screenwidth(), row * self.grid_size, fill="darkgrey", width=2
             )
+
+    def on_mouse_motion(self, event):
+        self.last_mouse_position_x = event.x_root
+        self.last_mouse_position_y = event.y_root
 
     def move_press(self, event):
         self.config(cursor="fleur")

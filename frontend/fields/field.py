@@ -14,12 +14,12 @@ class Field(Frame):
         self.position_changer.pack(expand=True, side="left")
 
         self.position_changer.bind(
-            CHANGE_POSITION,
-            lambda event: self.event_generate(CHANGE_POSITION, y=event.y)
+            EventBus.CHANGE_POSITION,
+            lambda event: self.event_generate(EventBus.CHANGE_POSITION, y=event.y)
         )
         self.position_changer.bind(
-            POSITION_CHANGED,
-            lambda event: self.event_generate(POSITION_CHANGED)
+            EventBus.POSITION_CHANGED,
+            lambda event: self.event_generate(EventBus.POSITION_CHANGED)
         )
 
         self.deleter = Deleter(self)
@@ -31,4 +31,7 @@ class Field(Frame):
         pass
 
     def get_data(self):
+        pass
+
+    def set_id_and_data(self, identifier, data):
         pass

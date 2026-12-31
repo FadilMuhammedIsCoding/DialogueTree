@@ -4,25 +4,27 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="df9ec50f-917c-4452-bc05-996a55775140" name="Changes" comment="super idol d shadow domaini ma thinma yo ge jangwa">
-      <change afterPath="$PROJECT_DIR$/frontend/containers/image_node.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/fields/image_container.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/functionals/node_name.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/helpers/deleter.py" afterDir="false" />
+    <list default="true" id="df9ec50f-917c-4452-bc05-996a55775140" name="Changes" comment="literally everyone around me is succeeding in life, idk what im doing with my life rn.">
+      <change afterPath="$PROJECT_DIR$/backend/save_system/config_system.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/save_system/file_system.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/helpers/custom_entry.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/windows/config_window.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/data/parser.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/data/parser.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/save_system/save_system.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/save_system/save_system.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/containers/image_node.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/containers/image_node.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/containers/node.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/containers/node.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/containers/standard_node.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/containers/standard_node.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/event_bus.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/event_bus.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/events.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/events.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/fields/connection_sender.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/fields/connection_sender.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/fields/field.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/fields/field.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/fields/node_name.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/fields/image_container.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/fields/image_container.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/fields/text_field.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/fields/text_field.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/functionals/drag_bar.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/functionals/drag_bar.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/functionals/field_adder.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/functionals/field_adder.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/globals.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/events.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/functionals/node_name.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/functionals/node_name.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/helpers/position_changer.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/helpers/position_changer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/mouse.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/event_bus.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/screens/collection.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/screens/collection.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/screens/murder_map.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/screens/murder_map.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/screens/node_board.py" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/screens/node_board.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
@@ -204,7 +206,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797681864523</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="literally everyone around me is succeeding in life, idk what im doing with my life rn.">
+      <option name="closed" value="true" />
+      <created>1798380225655</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1798380225655</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -229,6 +239,7 @@
     <MESSAGE value="i love sucking on kulfi" />
     <MESSAGE value="i once tried to follow the stuff in napoleon hill's think and grow rich. im still unemployed btw" />
     <MESSAGE value="super idol d shadow domaini ma thinma yo ge jangwa" />
-    <option name="LAST_COMMIT_MESSAGE" value="super idol d shadow domaini ma thinma yo ge jangwa" />
+    <MESSAGE value="literally everyone around me is succeeding in life, idk what im doing with my life rn." />
+    <option name="LAST_COMMIT_MESSAGE" value="literally everyone around me is succeeding in life, idk what im doing with my life rn." />
   </component>
 </project>
